@@ -3,6 +3,7 @@
 import posixpath
 import shlex
 
+from changes import apply_change
 from vfs import load
 
 
@@ -83,6 +84,12 @@ class Shell:
         if not words:
             return ""
         name, *args = words
+        if name in ("cp", "rmdir"):
+            apply_change(self, name, args)
+            return ""
+        return self.read_command(name, args)
+
+    def read_command(self, name, args):
         if name == "exit":
             if args:
                 raise ValueError("exit: неверные аргументы")
