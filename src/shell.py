@@ -4,7 +4,7 @@ import shlex
 
 
 class Shell:
-    def __init__(self):
+    def __init__(self, path=None):
         self.cwd = "/"
         self.closed = False
 
