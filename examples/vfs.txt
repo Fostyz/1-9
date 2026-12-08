@@ -1,0 +1,6 @@
+ls
+cd "мои файлы"
+unknown
+exit extra
+ls
+exit
